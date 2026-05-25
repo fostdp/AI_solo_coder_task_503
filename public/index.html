@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>星际航行生命线</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="start-screen" id="startScreen">
+        <div class="start-content">
+            <h1 class="title">🚀 星际航行生命线</h1>
+            <p class="subtitle">你是宇宙飞船指挥官，管理氧气、食物、能源，在无尽星际中生存</p>
+            <div class="mode-buttons">
+                <button class="btn btn-primary btn-large" id="startBtn">开始航行</button>
+                <button class="btn btn-secondary btn-large" id="challengeBtn">每周挑战</button>
+            </div>
+            <div class="challenge-info" id="challengeInfo" style="display:none;">
+                <div class="challenge-card">
+                    <h3 class="challenge-name" id="challengeName">挑战名称</h3>
+                    <p class="challenge-desc" id="challengeDesc">挑战描述</p>
+                    <div class="challenge-stats" id="challengeStats"></div>
+                    <button class="btn btn-primary" id="startChallengeBtn">接受挑战</button>
+                </div>
+                <h4>🏆 排行榜</h4>
+                <div class="leaderboard" id="leaderboard"></div>
+            </div>
+        </div>
+    </div>
+    <div class="game-container" id="gameContainer" style="display:none;">
+        <header class="game-header">
+            <div class="day-info">
+                <span class="day-label">航行天数</span>
+                <span class="day-value" id="dayValue">1</span>
+                <span class="game-mode" id="gameMode"></span>
+            </div>
+            <h1 class="game-title">星际航行生命线</h1>
+            <div class="credits-info">
+                <span class="credits-label">信用点</span>
+                <span class="credits-value" id="creditsValue">500</span>
+            </div>
+        </header>
+        <div class="main-content">
+            <div class="dashboard-section">
+                <div class="resource-card">
+                    <div class="resource-icon oxygen">💨</div>
+                    <div class="resource-info">
+                        <div class="resource-name">氧气</div>
+                        <div class="resource-bar">
+                            <div class="resource-fill oxygen-fill" id="oxygenFill"></div>
+                        </div>
+                        <div class="resource-value" id="oxygenValue">100%</div>
+                    </div>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-icon food">🍎</div>
+                    <div class="resource-info">
+                        <div class="resource-name">食物</div>
+                        <div class="resource-bar">
+                            <div class="resource-fill food-fill" id="foodFill"></div>
+                        </div>
+                        <div class="resource-value" id="foodValue">100%</div>
+                    </div>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-icon energy">⚡</div>
+                    <div class="resource-info">
+                        <div class="resource-name">能源</div>
+                        <div class="resource-bar">
+                            <div class="resource-fill energy-fill" id="energyFill"></div>
+                        </div>
+                        <div class="resource-value" id="energyValue">100%</div>
+                    </div>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-icon morale">😊</div>
+                    <div class="resource-info">
+                        <div class="resource-name">士气</div>
+                        <div class="resource-bar">
+                            <div class="resource-fill morale-fill" id="moraleFill"></div>
+                        </div>
+                        <div class="resource-value" id="moraleValue">100%</div>
+                    </div>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-icon crew">👥</div>
+                    <div class="resource-info">
+                        <div class="resource-name">船员</div>
+                        <div class="crew-display" id="crewDisplay">👥 × 10</div>
+                        <div class="resource-value crew-value" id="crewValue">10人</div>
+                    </div>
+                </div>
+            </div>
+            <div class="starmap-section">
+                <canvas id="starmap" width="600" height="400"></canvas>
+                <div class="ship-info" id="shipInfo">飞船状态：正常</div>
+            </div>
+            <div class="plot-section" id="plotSection">
+                <h3 class="plot-title">📊 剧情进度</h3>
+                <div class="plot-grid" id="plotGrid"></div>
+            </div>
+            <div class="controls-section">
+                <button class="btn btn-primary" id="nextDayBtn">下一天</button>
+                <button class="btn btn-secondary" id="eventBtn">探索事件</button>
+            </div>
+        </div>
+    </div>
+    <div class="event-modal" id="eventModal" style="display:none;">
+        <div class="event-content">
+            <div class="event-icon" id="eventIcon">🌟</div>
+            <h2 class="event-title" id="eventTitle">事件标题</h2>
+            <p class="event-description" id="eventDescription">事件描述...</p>
+            <div class="event-choices" id="eventChoices"></div>
+        </div>
+    </div>
+    <div class="message-modal" id="messageModal" style="display:none;">
+        <div class="message-content">
+            <div class="message-icon" id="messageIcon">✅</div>
+            <p class="message-text" id="messageText">消息内容...</p>
+            <button class="btn btn-primary" id="messageBtn">确定</button>
+        </div>
+    </div>
+    <div class="gameover-modal" id="gameoverModal" style="display:none;">
+        <div class="gameover-content">
+            <div class="gameover-icon" id="endingIcon">💀</div>
+            <h2 class="gameover-title" id="endingTitle">任务失败</h2>
+            <p class="gameover-text" id="endingDesc">飞船资源耗尽，任务失败</p>
+            <p class="gameover-stats">生存天数：<span id="finalDays">0</span></p>
+            <p class="gameover-score" id="finalScore" style="display:none;">得分：<span id="scoreValue">0</span></p>
+            <div class="ending-buttons">
+                <button class="btn btn-primary btn-large" id="restartBtn">重新开始</button>
+                <button class="btn btn-secondary" id="backToMenuBtn">返回主菜单</button>
+            </div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>

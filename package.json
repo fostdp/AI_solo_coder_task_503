@@ -1,0 +1,16 @@
+{
+  "name": "starship-survival",
+  "version": "1.0.0",
+  "description": "星际航行生命线 - 太空生存策略游戏",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node tests/run.js",
+    "test:verbose": "node tests/run.js --verbose"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  }
+}
